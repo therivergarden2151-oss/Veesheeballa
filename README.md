@@ -7,6 +7,7 @@ This is only a 7-word model proof of concept, that can distinguish these 7 speci
 Included are 3 working versions of python script to run,
 
 Video walk-through on how to run program: https://www.youtube.com/watch?v=L75cblIQHoo
+Example of how DataSet was collected: https://www.youtube.com/watch?v=Hpm3rrl_Dfs
 
 1.) Wav2Vec2 model -low accuracy (original design)
 2.) Spectogram Model- high accuracy
