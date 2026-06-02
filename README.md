@@ -6,6 +6,8 @@ This python based translation tool learns 7 specific words articulated by a dog.
 This is only a 7-word model proof of concept, that can distinguish these 7 specific words, spoken by a dog, with up to 85% success rate. 
 Included are 3 working versions of python script to run,
 
+Video walk-through on how to run program: https://www.youtube.com/watch?v=L75cblIQHoo
+
 1.) Wav2Vec2 model -low accuracy (original design)
 2.) Spectogram Model- high accuracy
 3.) Spectrogram Model 1.1 - added weights for adjustment and more detailed output 
