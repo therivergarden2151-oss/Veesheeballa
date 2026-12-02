@@ -21,6 +21,7 @@ Here's a video example of how Data-Set was collected: https://www.youtube.com/wa
 3.) Spectrogram Model 1.1 - added weights for adjustment and more detailed output
 
 (Update 9/25/26) -I'm also working on a HuBERT model, which seems promising, but not ready for release yet.
+(Update 12/01/26)- I tested a script with dog2vec, which can translate 182 out of 289 animal names using a "leave one out" training/testing model (with 7 animal names.)
 
 Contents of the zip file:
 1.) 30-50 audio samples of each of the 7 words, (spoken by a dog)
@@ -31,10 +32,6 @@ Contents of the zip file:
 This is the small version (under 25mb) The original file is 249mb, but this is all you need to run the test.
 
 This is released for educational purposes; I retain all ownership of the dataset when it comes to commercial application.
-
-This is released for educational purposes; I retain all ownership of the dataset when it comes to commercial application.
-
-This data set is being released with the hopes someone will improve on the method. It also serves as the first overwhelming analytical proof that dogs can speak in learned language.
 This data set is being released with the hopes someone will improve on the method. It also serves as the first overwhelming analytical proof that dogs can speak in learned language.
 
 Keywords: vocal speech in dogs, LLM dog vocalizations, LLM decode animal communication, Veesheeballa Project
