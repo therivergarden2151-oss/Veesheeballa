@@ -31,7 +31,9 @@ Contents of the zip file:
 
 This is the small version (under 25mb) The original file is 249mb, but this is all you need to run the test.
 
+Update" 12/05/26 - The recent contribution from Shadowmaskkk inspired me to release my animal name data-set. It contains 8 animal names (coyote may be left out for best results. This word needs more samples because of it's high variations.) But I like to included a challenge I can't overcome. 
+
 This is released for educational purposes; I retain all ownership of the dataset when it comes to commercial application.
-This data set is being released with the hopes someone will improve on the method. It also serves as the first overwhelming analytical proof that dogs can speak in learned language.
+This data-set is being released with the hopes someone will improve on the method. It also serves as the first overwhelming analytical proof that dogs can speak in learned language.
 
 Keywords: vocal speech in dogs, LLM dog vocalizations, LLM decode animal communication, Veesheeballa Project
