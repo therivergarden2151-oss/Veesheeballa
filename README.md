@@ -1,10 +1,8 @@
 LLM for translating learned speech in canines.
 
 Have you ever seen a talking Huskie on Youtube and wondered if that dog was really talking? Did it understand what it was saying? Could it answer direct questions? This project settles that debate with analytical proof.
-Have you ever seen a talking Huskies on Youtube and wondered if that dog was really talking? Did it understand what it was saying? Could it answer direct questions? This project settles that debate with analytical proof.
 
 This python based translation tool learns 7 specific words articulated by a dog.
-This is only a 7-word model proof of concept, that can distinguish these 7 specific words, spoken by a dog, with up to 85% success rate.
 This is only a 7-word model proof of concept, that can distinguish these 7 specific words, spoken by a dog, with up to 85% success rate using 21 testing samples.
 Included are 3 working versions of python script to run,
 
