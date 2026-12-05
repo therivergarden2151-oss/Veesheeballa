@@ -13,8 +13,6 @@ Example of how DataSet was collected: https://www.youtube.com/watch?v=Hpm3rrl_Df
 
 Data-set was mostly created having the dog mimic, although sometimes prompted with a question, (ex. What is your name?.) In order to get the most reliable and predictable data-set, mimicry seems to work better than the latter. Dataset files are labeled according to the day they were created. For example: a file named otter_302 was the 3rd recording on the word "otter" on recording day 30. This allows an audit of the source files.
 
-Here's a video example of how Data-Set was collected: https://www.youtube.com/watch?v=Hpm3rrl_Dfs
-
 1.) Wav2Vec2 model -low accuracy (original design)
 2.) Spectrogram Model- high accuracy
 2.) Spectrogram Model (ResNet)- high accuracy
