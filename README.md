@@ -31,7 +31,7 @@ Contents of the zip file:
 
 This is the small version (under 25mb) The original file is 249mb, but this is all you need to run the test.
 
-Update" 12/05/26 - The recent contribution from Shadowmaskkk inspired me to release my animal name data-set. It contains 8 animal names (coyote may be left out for best results. This word needs more samples because of it's high variations.) But I like to included a challenge I can't overcome. 
+Update" 12/05/26 - The recent contribution from Shadowmaskkk inspired me to release my animal name data-set. It contains 8 animal names (coyote may be left out for best results. This word needs more samples because of it's high variations.) But I like to included a challenge I can't overcome. In order to visualize the words, I create a compilation of the audio files matched with spectrogram. This helps me reviews the files to find either bad files, or accidental correlations.  Here's all 8 animals names and their spectrograms: https://youtu.be/9IdAJ1iszcA -(I have made 1 edit to a audio sample of coyote, I edited the end off "coyote...ee." That correction is already included in the dataset.)
 
 This is released for educational purposes; I retain all ownership of the dataset when it comes to commercial application.
 This data-set is being released with the hopes someone will improve on the method. It also serves as the first overwhelming analytical proof that dogs can speak in learned language.
