@@ -1,11 +1,11 @@
-#  Dog2vec learned animal names vocalizations; (251 clips, 7 words) Mathematical analysis
+#  Dog2vec learned animal names vocalizations; (251 clips, 7 words) Analysis
 
 
 ## Entry Notes: Thank you Arlington Labs
 -Thank you Li, Zhu & Wu, for your work on dog2vec, giving me another valuable tool to bridge conversations with my service dog. 
 
 -I appreciate all criticism and welcome anyone to try and prove my model wrong using data analysis and math. 
-This paper will address a recent concern brought up, concerning recording dates of audio files. 
+This paper will address a recent concern brought up by Shadowmaskkk, concerning recording dates of audio files. (You are awesome for joining the research.)
 
 -I am an dyslexic engineer who makes a lots of spelling and grammar mistakes, please don't judge me harshly on those two things.
 
@@ -138,11 +138,9 @@ The CSV reader matches columns by name, so extra columns (`similarity`, `shortli
 - **Cluster check.** Resample whole recording days (and separately, whole words) with replacement, recompute pooled accuracy, 20,000 replicates, seed 12345. Day resampling uses the 57 labeled days and the 243 dated clips; day 0 is not resampled as one cluster because it is not one session. Word resampling uses all 251 clips. This is the interval to quote if you do not trust clip independence.
 - **Days.** Parsed with the project's `parse_day` convention from `lodo_validation.py` (`otter_260.wav` → day 26), so the day structure here matches the LODO analysis rather than a second ad-hoc rule. That convention maps single-digit and leading-zero file numbers to day 0. Those 8 clips come from older videos recorded before any labelling protocol, with no known date, so day 0 is treated as *undated* and dropped from every day-based count instead of being asserted as one session.
 
-## What this does not show
+Acknowledgements: Dog2Vec authors
 
-- **Common Day Recordings** Day sharing runs both ways here — 67.9% of dated clips with a same-word same-day companion, 88.5% with a different-word same-day companion — and the second kind may concentrate pair confusions. Running the same clips through `lodo_validation.py` tests both.
-- **Why the session effect exists.** The permutation test says the day predicts the label; it cannot separate room/ambient acoustics from the individual animal's voice, mic distance, or where the recordist cut the clips. Separating those needs paired re-recordings of two species in one session, not more statistics on these 243 clips.
-- **8 clips have no day at all.** "Day 0" are audio files collected from old youtube videos, so those clips are counted in accuracy but in no day-based test.
-- **One layer, one checkpoint.** Everything is `dog2vec_130k_9.pt` at encoder layer 9 of 12; no layer sweep is reported, so "layer 9 is best" is untested..
-- **7 of the dataset's words.** `coyote` is not represented in these 251 clips, so nothing here speaks to it.
-
+Li, X., Zhu, K. Q., & Wu, M. (2025). Dog2vec: Self-Supervised Pre-Training for Canine Vocal Representation. Proc. 
+Interspeech 2025, 1698–1702. https://doi.org/10.21437/Interspeech.2025-1287 Code: https://github.com/fispresent/dog2vec· 
+Weights (dog2vec_130k_9.pt): https://doi.org/10.5281/zenodo.15494042 (CC BY 4.0)
+Github repository-code: "https://github.com/fispresent/dog2vec"
