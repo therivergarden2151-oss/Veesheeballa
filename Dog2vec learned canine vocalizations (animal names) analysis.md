@@ -2,8 +2,11 @@
 
 
 ## Entry Notes: Thank you Arlington Labs
--Thank you Li, Zhu & Wu, for your work on dog2vec, giving me another valuable tool to bridge conversations with my service dog.
--I appreciate all criticism and welcome anyone to try and prove my model wrong using actual data analysis and math. This paper will address a recent concern brought up, concerning recording dates of audio files. 
+-Thank you Li, Zhu & Wu, for your work on dog2vec, giving me another valuable tool to bridge conversations with my service dog. 
+
+-I appreciate all criticism and welcome anyone to try and prove my model wrong using data analysis and math. 
+This paper will address a recent concern brought up, concerning recording dates of audio files. 
+
 -I am an dyslexic engineer who makes a lots of spelling and grammar mistakes, please don't judge me harshly on those two things.
 
 ## Summary
