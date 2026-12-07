@@ -1,0 +1,1 @@
+python lodo_validation.py --data-dir "extracted_model/Learning and Testing words" --export-clean-split "clean_split"
