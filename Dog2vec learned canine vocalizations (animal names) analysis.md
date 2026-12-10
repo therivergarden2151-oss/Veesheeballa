@@ -2,6 +2,8 @@ Notice: (I'm still working on updating this document; I will remove this heading
 
 #  Dog2vec learned animal names vocalizations; (251 clips, 7 words) Analysis
 
+This is an analysis of Dog2vec_animals.py found in the files section. This program translates learned speech in a specific canine using the data-set files (animal_name_dataset 1-3) also found in the files section as zip files. These files contain everything needed to recreate the following test and analysis, excluding the dog2vec and other python features called upon in the script. Those should be acquired from their original source.
+
 ## Entry Notes: Thank you Arlington Labs
 -Thank you Li, Zhu & Wu, for your work on dog2vec, giving me another valuable tool to bridge conversations with my service dog. 
 
@@ -9,15 +11,21 @@ Notice: (I'm still working on updating this document; I will remove this heading
  
 -This paper will address a recent concern brought up by Shadowmaskkk, concerning recording dates of audio files. (You are awesome for joining the research.)
 
+-Do you have a dog that speaks in learned language (English)? I am working on another model that attempts to translate other dogs and I would love your assistance for future research.
+
 -I am an dyslexic engineer who makes a lots of spelling and grammar mistakes, please don't judge me harshly on those two things.
+
+## Brief history of learned speech in canines
+
+The scientific debate on talking dog has been going on for 100's of years. **Gottfried Wilhelm Leibniz**, one of the founders on modern calculus, encountered such a dog that was trained to mimic in the early 1700s. In the early 20th century, **Don the Talking dog** was recorded by a skeptic, **Oskar Pfungst**. His analysis used wax cylinders for recording audio, and used crude methods for comparing the dog's audio. He believed the dog could not mimic or speak in context, such as the owner and many spectators believed. Instead, the spectators that watched Don, were **imagining what they expected to hear**. Pfungst also believed dogs did not understand the meaning of words. Over 100 years later, Pfungst ideas about Don, are still quoted by prominent scientists. Although his belief that a dog's understanding of words was largely debunked by the work of **John W. Pilley** and his dog **Chaser** in the early 21st Century; Their has not been any experiment done to question or affirm his beliefs on canine mimicry or use of contextual vocal language. This is what we will be doing. Modern technology will allow us to examine a modern day version of "Don the talking dog," and reach a starkly different conclusion from Pfungst. 
 
 ## Data-set Collection Methodology
 
-This LLM trains and tests on a single dog recorded over 65 days (and growing). Some of those 65 days did not collect any animals names used in this specific code, but rather, other words used in other yet unpublished word groups.
+This LLM trains and tests on a single dog recorded over 65 days. Some of those 65 days did not collect any animals names; only 57 days contain at least one animal name used in this 7-word animal_names model. 
 
 -The majority of data-set is gathered by mimicry. Example: I ask the dog to repeat a word, "otter" and the dog repeats the word, but within the phonemes of a canine. 
 
-In order to avoid ambient sound correlations, I have the dog repeat a series of words in a day, trying to limit how many audio files of each word come from a single day. I title each audio clip based on it's sample day source. I have documented this process for collecting audio files in videos available uploaded to Youtube.
+In order to avoid ambient sound correlations, I have the dog repeat a series of words in a day, trying to limit how many audio files of each word come from a single day. I title each audio clip based on it's sample day source. I have documented my process for collecting audio files through mimicry in videos uploaded to Youtube.
 
 **Collecting Audio Samples: 30-39:** https://youtu.be/Hpm3rrl_Dfs
 
@@ -29,19 +37,32 @@ The goal of this project is strictly to translate new samples of these words, no
 
 **Left in:** Samples taken when the dog is sick, stuffy, tired, excited, and multiple variations of words are all left in the model. Because our goal is real-time translations on new speech, I've left every variation of the word, as long as it was correct.
 
+## Word Variants
+
 **Variations:** The dog breaks up words into segments. Here you'll see spectrograms for the word "Racoon" which can be broken up into two segments; **"ra...coon"** with a significant pause, **"ra.coon"** with only a slight break, or the word can merge into a **single vocalization**. 
 
 <img src="racoonsexamine.png" alt="Compare Racoon Variant Spectrograms" width="900">
 
-How to best handle variants is an ongoing question, but they are currently grouped together as a single word and training folder. 
+Note that racoon_650 and racoon_651 are back-to-back same day recordings from recording day 65, pronounced in two different variants. How to best handle variants is an ongoing question, but they are currently grouped together as a single word and training folder. 
 
-## Summary
+**Why the dog does this? (Possible explanations)** 
+1.) Dogs can not hold their breath as long as humans and may need a break between sounds.
+2.) Pronouncing cross-species words is difficult, and breaking them into sound bites is easier.
+3.) The dog is trying to make the word easier for the human listener to understand.
 
-Examining the python code, `dog2vec_animals.py` leave-one-out test. run on the animal-name dataset (all uploaded to Github.) We will look at statistical analysis for how well the model does, and examine a possible unintentional correlation brought up by another Github user. Adds `dog2vec_stats.py`, which recomputes every number below from `dog2vec_predictions.csv` using only the Python standard library.
+## Examining dog2vec_animals.py results
+Examining the python code, `dog2vec_animals.py` leave-one-out test run on the animal-name dataset.
+
+<img src="results.png" alt="dog2vec_animals.py code results" width="900">
+
+(These are the results you get when recreating the test run using dog2vec and animal_name_dataset 1-3 found in the files section.)
+
+We will look at statistical analysis for how well the model does, and examine a possible unintentional correlation brought up by another Github user. Adds `dog2vec_stats.py`, which recomputes every number below from `dog2vec_predictions.csv` using only the Python standard library.
 
 Results: **62.15% top-1 on 251 clips across 7 words, against a 14.29% chance level — p = 7.46 × 10⁻⁶⁸**, roughly a 1-in-7.5 × 10⁶⁸ coincidence if the model were guessing. Top-3 is 90.44% at p = 9.51 × 10⁻⁵⁷. All seven words clear a Bonferroni-corrected test individually.
 
-This will also be addressing a concern raised by a Github author, and if the day of the recording was a heavy predictor of it's guess. Audio files are named with a word_day Index naming scheme (otter_260.wav → word: otter, day: 26) Files that begin with "0" were from older youtube videos, and do not follow the naming convention. The recording dates of these are not recorded, so will not be included in the analysis (this is only 8 audio files.) Among the 243 clips with a known recording day, **88.5% were recorded on a day that another audio sample was collected**, and a word is **2.0× more likely to be predicted when it was recorded in the same session** — day-label permutation `p = 0.0073`. We will examine this correlation as well as look at the statistic results of the program.
+## Same-day recordings Methodology
+This will also be addressing a concern raised by a Github author, and if the day of the recording was a heavy predictor of it's guess. Audio files are named with a word_day Index naming scheme (otter_260.wav → word: otter, day: 26) Files that begin with "0" were from older youtube videos, and do not follow the naming convention. The recording dates of these are not recorded, so will not be included in the analysis of same-day sessions (this is only 8 audio files.) Among the 243 clips with a known recording day, **88.5% were recorded on a day that another audio sample was collected**, and a word is **2.0× more likely to be predicted when it was recorded in the same session** — day-label permutation `p = 0.0073`. 
 
 ##  P-values 
 
@@ -49,7 +70,7 @@ Seven balanced words means chance is **1/7 = 14.29%**.
 
 1. With 251 clips the standard deviation of accuracy under pure guessing is **2.21 percentage points**. Anything within ±2 points of 14.29% is noise.
 
-2. **The p-value answers tells us more than just, "is it above chance".** It answers *how often would guessing do this well*, and it is comparable across word sets of different sizes. We are, after all, translating **learned speech** in canines, which has been a scientific debate since **Gottfried Wilhelm Leibniz** encountered such a dog and wrote about it. In the early 20th century, **Don the Talking dog** was recorded by a skeptic, Oskar Pfungst. His analysis used wax cylinders for recording audio, and had crude methods for comparing the dog's audio. Over 100 years later, modern technology will allow us to really compare these files, and reach a starkly different conclusion from Pfungst.
+2. **The p-value answers tells us more than just, "is it above chance".** It answers *how often would guessing do this well*, and it is comparable across word sets of different sizes. 
   
 3. **Clips are not independent.** Multiple audio files in the **animal_names word group** come from a single day. Based on the **word_day** Index convention, **165 of the 243 dated clips (67.9%) share a recording day with another clip of the same word**, (example: two recordings of otter on the same day) and **215 of them (88.5%) share a day with a clip of a *different* word** (example, a sample of otter and squirrel being recorded on the same day). Leave-one-out trains on every other clip, so for those clips the class mean contains audio from the same session — same room, same mic, same distance. The effective sample size is smaller than 251, and the honest interval is wider than the naive binomial one. The 8 clips whose file numbers predate the **word_day** Index scheme have no recording day. (These are not all from "day 0," so they are left out of the same-day file checks.
 
