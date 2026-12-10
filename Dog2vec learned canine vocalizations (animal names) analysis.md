@@ -15,18 +15,19 @@ Examining the python code, `dog2vec_animals.py` leave-one-out test. run on the a
 
 Results: **62.15% top-1 on 251 clips across 7 words, against a 14.29% chance level — p = 7.46 × 10⁻⁶⁸**, roughly a 1-in-7.5 × 10⁶⁸ coincidence if the model were guessing. Top-3 is 90.44% at p = 9.51 × 10⁻⁵⁷. All seven words clear a Bonferroni-corrected test individually.
 
-This will also be addressing a concern raised by a Github author, and if the day of the recording was a heavy predictor of it's guess. Audio files are named with a word_day Index naming scheme (otter_260.wav → word: otter, day: 26) Files that begin with "0" were from older youtube videos, and do not follow the naming convention. The recording dates of these are not recorded, so will not be included in the analsis (this is only 8 audio files.) Among the 243 clips with a known recording day, **88.5% were recorded on a day that another audio sample was collected**, and a word is **2.0× more likely to be predicted when it was recorded in the same session** — day-label permutation `p = 0.0073`. We will examine this correlation as well as look at the statistic results of the program.
+This will also be addressing a concern raised by a Github author, and if the day of the recording was a heavy predictor of it's guess. Audio files are named with a word_day Index naming scheme (otter_260.wav → word: otter, day: 26) Files that begin with "0" were from older youtube videos, and do not follow the naming convention. The recording dates of these are not recorded, so will not be included in the analysis (this is only 8 audio files.) Among the 243 clips with a known recording day, **88.5% were recorded on a day that another audio sample was collected**, and a word is **2.0× more likely to be predicted when it was recorded in the same session** — day-label permutation `p = 0.0073`. We will examine this correlation as well as look at the statistic results of the program.
 
-## Why report p-values at all?
+##  P-values 
 
 Seven balanced words means chance is **1/7 = 14.29%**. 
 
 1. With 251 clips the standard deviation of accuracy under pure guessing is **2.21 percentage points**. Anything within ±2 points of 14.29% is noise.
 
-2. **The p-value answers tells us more than just, "is it above chance".** It answers *how often would guessing do this well* — which is what you, the reader, actually wants to know, and it is comparable across word sets of different sizes.
-3. **Clips are not independent.** By the project's own `word_dayIndex` convention, **165 of the 243 dated clips (67.9%) share a recording day with another clip of the same word**, (example: two recordings of otter on the same day) and **215 of them (88.5%) share a day with a clip of a *different* word** (example, otter and squirrle being recorded on the same day). Leave-one-out trains on every other clip, so for those clips the class mean contains audio from the same session — same room, same mic, same distance. The effective sample size is smaller than 251, and the honest interval is wider than the naive binomial one. The 8 clips whose file numbers predate the `word_dayIndex` scheme have no recording day; calling their file-number block "day 0" would be inventing a session, so they are left out of these counts.
+2. **The p-value answers tells us more than just, "is it above chance".** It answers *how often would guessing do this well*, and it is comparable across word sets of different sizes. We are, after all, translating **learned speech** in canines, which has been a scientific debate since **Gottfried Wilhelm Leibniz** encountered such a dog and wrote about it. In the early 20th century, **Don the Talking dog** was recorded by a skeptic, Oskar Pfungst. His analysis used wax cylinders for recording audio, and had crude methods for comparing the dog's audio. Over 100 years later, modern technology will allow us to really compare these files, and reach a starkly different conclusion from Pfungst.
+  
+3. **Clips are not independent.** Multiple audio files in the **animal_names word group** come from a single day. Based on the **word_day** Index convention, **165 of the 243 dated clips (67.9%) share a recording day with another clip of the same word**, (example: two recordings of otter on the same day) and **215 of them (88.5%) share a day with a clip of a *different* word** (example, a sample of otter and squirrel being recorded on the same day). Leave-one-out trains on every other clip, so for those clips the class mean contains audio from the same session — same room, same mic, same distance. The effective sample size is smaller than 251, and the honest interval is wider than the naive binomial one. The 8 clips whose file numbers predate the **word_day** Index scheme have no recording day. (These are not all from "day 0," so they are left out of the same-day file checks.
 
-So this analysis looks at three tests with different assumptions.
+This analysis looks at three tests with different assumptions.
 
 ## Findings (251 `.wav` files | 57 labeled recording days, 8 undated clips)
 
@@ -41,15 +42,15 @@ So this analysis looks at three tests with different assumptions.
 
 ### How big is 1 in 7.5 × 10⁶⁸?
 
-There are 7.5 × 10¹⁸ grains of sand in the world. It would be mcuh easier to find the grain of sand I dropped at a beach somewhere in the world. Or It is the odds of guessing heads/tails 229 times in a row with a balanced coin. The rank test's 1 in 5.3 × 10⁸⁴ is about 2²⁷⁷. These are not just "very significant"; but undeniable results. The rank statistic saturates at `7⁻²⁵¹ = 10⁻²¹²`, so no possible ranking of 251 clips could produce a smaller p than that.
+There are 7.5 × 10¹⁸ grains of sand in the world. It would be much easier to find the grain of sand I dropped at a beach somewhere in the world.  These are not just "very significant"; but undeniable results. 
 
-Remember that **P(the model is not guessing)**, is not the same as P(the model works well). The *effect size* is the 48-point gap and its interval — 53.7% to 69.2% even when whole recording days are resampled.
+Remember that **P(the model is not guessing)**, is not the same as P(the model works well). I am still trying to improve the model to everyday use. The *effect size* is the 48-point gap and its interval — 53.7% to 69.2% even when whole recording days are resampled.
 
 ## Same Day Collection of Words
 
-**40 of the 57 labeled days (70.2%) contain more than one word, and 215 of the 243 dated clips (88.5%) were recorded on one of those days.** The biggest are day 50 (14 clips across `armadillo`/`otter`/`skunk`/`squirrel`), day 54 (14 clips across `racoon`/`skunk`/`squirrel`) and day 67 (9 clips across six words). So for nearly every clip, the nearest class mean for most *other* words is also built from audio of the same session — same room, same distance, same background.
+**40 of the 57 labeled days (70.2%) contain more than one word, and 215 of the 243 dated clips (88.5%) were recorded on one of those days.** The biggest are day 50 (14 clips across `armadillo`/`otter`/`skunk`/`squirrel`), day 54 (14 clips across `racoon`/`skunk`/`squirrel`) and day 67 (9 clips across six words). So for nearly every clip, the nearest class mean for most *other* words is also built from audio of the same session — same room, same distance, same background, and same emotional state of the dog.
 
-We can't just ask, does the same day help, but does the same day hurt? If two words were captured in one session, their embeddings share whatever is "session specific" rather than "word specific," and leave-one-out hands the model a "same session" exemplar of the wrong class. 
+We can't just ask, does the same day help, but does the same day hurt? If two words were captured in one session, their embedding share whatever is "session specific" rather than "word specific," and leave-one-out hands the model a "same session" exemplar of the wrong class. 
 
 I tested it by treating every clip as 6 trials — one per *other* word — and asking whether the model chose that word, split by whether a clip of that word was recorded on the same day. The clip's own word never enters the trial, so repeated pronunciations of the same word cannot produce this statistic: it can only move if recordings of *different* words from one session are being pulled together.
 
@@ -62,14 +63,20 @@ I tested it by treating every clip as 6 trials — one per *other* word — and 
 
 That p-value treats 1,458 pair-trials as independent, which they are not: every trial from one clip shares that clip, and every clip from one day shares a session. So the same comparison was re-run under a permutation that holds the whole day × word structure fixed — each word keeps exactly the days it was recorded on, and only *which* clip of that word belongs to which of its days is shuffled (20,000 shuffles). The null is the question as asked: *given the words present on each day, does the day a clip came from predict what it is called?*
 
-- **51 same-day hits observed, null mean 40.4 (SD 4.0)** — a standardised effect of **2.62**.
+- **51 same-day hits observed, null mean 40.4 (SD 4.0)** — a standardized effect of **2.62**.
 - **Permutation `p = 0.0073`**, about **1 in 137**. So, there is a fairly clear signal.
 
-This correlation may reflect those things mentioned above (recording distance, ambient noise, room, dog condition sick/tired,) but may also reflect the dog's pronunctiation of a word is just more similar on the same day. The dog says "otter" then says "otter" in the same way. This may just be a token in how language works. From my own experience, it's certainly the case. We can look at cross-contamination of words recorded on same-day as other words. The model should also make incorrect choices based on same-day recordings. 
+This correlation may reflect those things mentioned above (recording distance, ambient noise, room, dog condition sick/tired,) but may also reflect the dog's pronunciation of a word is just more similar on the same day. The dog says "otter" then says "otter" in the same way. This may just be a token in how language works. From my own experience, it's certainly the case. We can look at examples of exactly that bellow. The dog often breaks a single word into multiple segments. But how he does this can change, causing variants within words. Our current model treats these variations as a single word.
+
+Bellow, you can see some extreme examples of such a case. The world "Armadillo" can be broken into two vocalizations, a series of 4 vocalizations, or one long single sound **(Arma-dillo, Arm-a-dill-o, Armadillo.)** These variations are more likely to be consistent within a recording session(day.)
+
+<img src="main/samedaywordsarmadillo.jpg" alt="Compare Same Day Armadillo Spectrogram Examples" width="400">
+
+Will the model will also make incorrect choices based on same-day recordings? 
 
 A weak signal from the other side: **51 of the 94 errors (54.3%) landed on a word that was recorded that same day**, against 40.6% expected. (If a sample of otter and squirrel were recorded on the same day, it is slightly more likely to confuse them.) 
 
-Verdict: The recording day holds some significance because he vocalizes words in similar ways on the same day, but also slightly because of that day (ambience, voice, mic distance.) Neither comes close to explaining the success or any significant failure of the model.
+**Verdict:** The recording day holds some significance because he vocalizes words in similar ways on the same day, but also slightly because of that day (ambience, voice, mic distance, emotional state.) Neither comes close to explaining the success or any significant failure of the model.
  
 Per pair, same-day vs other-day confusion rate (every off-diagonal cell with 5 or more confusions):
 
@@ -82,13 +89,11 @@ Per pair, same-day vs other-day confusion rate (every off-diagonal cell with 5 o
 | `otter → skunk` | 2/8 = 25.0% | 3/43 = 7.0% | 3.6× |
 | `skunk → racoon` | 4/9 = 44.4% | 1/13 = 7.7% | 5.8× |
 
-So: **yes, same-day co-collection seems to matter somewhat, and it's concentrated around specific pairs that already sound accousitly similar.** The `squirrel`/`otter` pair — 22 of the 94 errors — is substantially a same-session effect in one direction (3.1×) and not the other. `skunk → racoon` (4/9 vs 1/13) and `otter → skunk` (2/8 vs 3/43) show the same pattern. `armadillo → groundhog` and `armadillo → otter` do not. These results are not resounding, but do suggest some correlation.
+So: **yes, same-day co-collection seems to matter somewhat, and it's concentrated around specific pairs that already sound acoustically similar.** The `squirrel`/`otter` pair — 22 of the 94 errors — is substantially a same-session effect in one direction (3.1×) and not the other. `skunk → racoon` (4/9 vs 1/13) and `otter → skunk` (2/8 vs 3/43) show the same pattern. `armadillo → groundhog` and `armadillo → otter` do not. These results are not resounding, but do suggest some correlation.
 
-**On the background-noise worry.** Two different effects are being measured and they have different candidate explanations. The 67.9% same-word leakage can simply be near-duplicate pronunciation — two clips of one word said close together in time sound more alike, and that says nothing about the room. The cross-word effect is the one that needs a session-level cause, because the clip's own word is excluded from every trial: for `squirrel → otter` to rise 3.1×, some *squirrel* sessions must have produced audio closer to the otter recordings of that day than to otter recordings of other days. Ambient noise is one candidate; so is everything else a session fixes and a species does not — the individual animal, mic placement and distance, where the recordist cut the clip boundaries, and the overall character of one continuous take. The pair pattern argues against a single blanket "session fingerprint": a session-wide match should lift every pair recorded that day, but `otter → squirrel` moves the other way (0.7×) and `armadillo → otter` is 0.5×. A direction-specific effect looks more like a few particular sessions being acoustically close across two species than like a noise floor applied to everything.
+The cross-word effect: The clip's own word is excluded from every trial: for `squirrel → otter` to rise 3.1×, some *squirrel* sessions must have produced audio closer to the otter recordings of that day than to otter recordings of other days. Ambient noise is one candidate;, mic placement and distance, where the clip boundaries were cut, and the general voice of the dog on that day. The pair pattern argues against a single blanket "session fingerprint": a session-wide match should lift every pair recorded that day, but `otter → squirrel` moves the other way (0.7×) and `armadillo → otter` is 0.5×. A direction-specific effect looks more like a few particular sessions being acoustically close across two species than like a noise floor applied to everything. In my opinion, the strongest candidate to explain the correlation lies in the emotional state of the dog (tired/bored/excited.) So, samples of "squirrel" on a sleepy/sick day may sound like multiple copies of a "otter" on a sleepy/sick day. If this is the case, more data-set should cause this effect to fade. 
 
-
-What it does **not** do is carry the headline. The 215 clips recorded on multi-word days still score **59.53%** (128/215) against a 14.29% chance level, and top-3 requires picking the right word out of that session's own classes, which session matching alone cannot deliver. Clips on single-word days score 75.00% (21/28), but 28 clips is far too few to call that a difference.
-
+What it does **not** do is explain the success of the model. The 215 clips recorded on multi-word days still score **59.53%** (128/215) against a 14.29% chance level, and top-3 requires picking the right word out of that session's own classes, which session matching alone cannot deliver. Clips on single-word days score 75.00% (21/28).
 
 ## Animal Words Breakdown
 
@@ -104,7 +109,7 @@ What it does **not** do is carry the headline. The 215 clips recorded on multi-w
 
 All 7 clear the Bonferroni threshold `log10(0.05/7) = −2.15`, so no word is carried by the others.
 
-**`skunk` is the weakest class** (50.00% recall, 47.83% precision) despite having the *best* mean rank (1.59) — when it misses, it misses late, and it is commonly returned for `racoon`. **`dog` has the worst mean rank (2.06)** on only 18 clips: its recall is fine but its errors land in the middle of the shortlist, which is the signature of a word whose recordings vary most between sessions. "Dog" also has the smallest set of audio samples. **`groundhog` has the widest recall/precision gap** (78.12% vs 58.14%) — it absorbs `armadillo` clips.
+**`skunk` is the weakest class** with the 2nd fewest samples (50.00% recall, 47.83% precision) despite having the *best* mean rank (1.59) — when it misses, it misses late, and it is commonly returned for `racoon`. **`dog` has the worst mean rank (2.06)** on only 18 clips: its recall is fine but its errors land in the middle of the shortlist, which is the signature of a word whose recordings vary most between sessions. "Dog" also has the smallest set of audio samples. **`groundhog` has the widest recall/precision gap** (78.12% vs 58.14%) — it absorbs `armadillo` clips.
 
 Top confusions: `squirrel → otter` (12), `otter → squirrel` (10), `armadillo → groundhog` (8), `armadillo → otter` (6), `skunk → racoon` (5). The `squirrel`/`otter` pair accounts for 22 of the 94 errors. Note: These two words are commonly confused by all translation models I've run thus far.
 
@@ -135,8 +140,9 @@ The CSV reader matches columns by name, so extra columns (`similarity`, `shortli
 - **Binomial tests.** One-sided exact upper tail, `P(X ≥ k)` for `X ~ Binomial(n, p₀)`, with `p₀ = 1/7, 2/7, 3/7` for top-1/2/3. Evaluated in log space with `lgamma` + log-sum-exp because the tail underflows a float; verified against an exact rational sum in 80-digit decimal.
 - **Rank test.** Under "no information", each clip's true-label rank is Uniform{1..7} and independent across clips, so the sum of ranks has an exactly computable null distribution (convolution, no simulation, no normal approximation). The informative tail is `P(sum ≤ observed)`.
 - **Same-day common collection test.** Each clip contributes 6 trials, one per other word (never its own, so within-word near-duplicates cannot move it). A trial is same-day when a clip of that word was recorded on the clip's day. Rates are compared with a one-sided Fisher exact test, then re-tested with a 20,000-replicate day-label permutation that keeps each word's multiset of recording days fixed and shuffles only which clip of that word belongs to which day — the stricter test, because the Fisher p-value assumes 1,458 independent trials. The risk ratio is also bootstrapped over days, and recomputed with each day deleted in turn.
-- **Cluster check.** Resample whole recording days (and separately, whole words) with replacement, recompute pooled accuracy, 20,000 replicates, seed 12345. Day resampling uses the 57 labeled days and the 243 dated clips; day 0 is not resampled as one cluster because it is not one session. Word resampling uses all 251 clips. This is the interval to quote if you do not trust clip independence.
-- **Days.** Parsed with the project's `parse_day` convention from `lodo_validation.py` (`otter_260.wav` → day 26), so the day structure here matches the LODO analysis rather than a second ad-hoc rule. That convention maps single-digit and leading-zero file numbers to day 0. Those 8 clips come from older videos recorded before any labelling protocol, with no known date, so day 0 is treated as *undated* and dropped from every day-based count instead of being asserted as one session.
+- **Cluster check.** Resample whole recording days (and separately, whole words) with replacement, recompute pooled accuracy, 20,000 replicates, seed 12345. Day resampling uses the 57 labeled days and the 243 dated clips; day 0 is not resampled as one cluster because it is not one session. Word resampling uses all 251 clips. 
+- **Days.** Parsed with the project's `parse_day` convention from `lodo_validation.py` (`otter_260.wav` → day 26), so the day structure here matches the LODO analysis rather than a second ad-hoc rule. That convention maps single-digit and leading-zero file numbers to day 0. Those 8 clips come from older videos recorded before any labeling protocol, with no known date, so day 0 is treated as *undated* and dropped from every day-based count instead of being asserted as one session.
+
 
 Acknowledgements: Dog2Vec authors
 
