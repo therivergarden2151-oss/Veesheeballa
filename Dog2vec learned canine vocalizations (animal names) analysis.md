@@ -1,17 +1,43 @@
-#  Dog2vec learned animal names vocalizations; (251 clips, 7 words) Analysis
+Notice: (I'm still working on updating this document; I will remove this heading when the file has been finished.)
 
+#  Dog2vec learned animal names vocalizations; (251 clips, 7 words) Analysis
 
 ## Entry Notes: Thank you Arlington Labs
 -Thank you Li, Zhu & Wu, for your work on dog2vec, giving me another valuable tool to bridge conversations with my service dog. 
 
--I appreciate all criticism and welcome anyone to try and prove my model wrong using data analysis and math. 
-This paper will address a recent concern brought up by Shadowmaskkk, concerning recording dates of audio files. (You are awesome for joining the research.)
+-I am looking for people to help improve my model, but I also welcome thoughtful criticism as that often does the same.
+ 
+-This paper will address a recent concern brought up by Shadowmaskkk, concerning recording dates of audio files. (You are awesome for joining the research.)
 
 -I am an dyslexic engineer who makes a lots of spelling and grammar mistakes, please don't judge me harshly on those two things.
 
+## Data-set Collection Methodology
+
+This LLM trains and tests on a single dog recorded over 65 days (and growing). Some of those 65 days did not collect any animals names used in this specific code, but rather, other words used in other yet unpublished word groups.
+
+-The majority of data-set is gathered by mimicry. Example: I ask the dog to repeat a word, "otter" and the dog repeats the word, but within the phonemes of a canine. 
+
+In order to avoid ambient sound correlations, I have the dog repeat a series of words in a day, trying to limit how many audio files of each word come from a single day. I title each audio clip based on it's sample day source. I have documented this process for collecting audio files in videos available uploaded to Youtube.
+
+**Collecting Audio Samples: 30-39:** https://youtu.be/Hpm3rrl_Dfs
+
+**Collecting Audio Samples 40-49:** https://youtu.be/rfnRgpKRlN8
+
+The goal of this project is strictly to translate new samples of these words, not just old files. 
+
+**Rejected Files:** Files that contain human voice over-lap, large hums, some but not all tail-thumping recordings, background sounds, or any recordings that were likely wrong answer responses were removed. (Imagine asking a toddler to repeat you over-and-over and he says "I'm hungry" instead of "otter," including that recording of "I'm hungry" as a sample of "otter" would quickly confuse the model. Suspected wrong responses are removed.
+
+**Left in:** Samples taken when the dog is sick, stuffy, tired, excited, and multiple variations of words are all left in the model. Because our goal is real-time translations on new speech, I've left every variation of the word, as long as it was correct.
+
+**Variations:** The dog breaks up words into segments. Here you'll see spectrograms for the word "Racoon" which can be broken up into two segments; **"ra...coon"** with a significant pause, **"ra.coon"** with only a slight break, or the word can merge into a **single vocalization**. 
+
+<img src="racoonsexamine.png" alt="Compare Racoon Variant Spectrograms" width="900">
+
+How to best handle variants is an ongoing question, but they are currently grouped together as a single word and training folder. 
+
 ## Summary
 
-Examining the python code, `dog2vec_animals.py` leave-one-out test. run on the animal-name dataset (all uploaded to Github.) We will look at statistical analysis for how well the model does, and examine a possible unintentional correlation brought up by another Github user. (I also asked an A.I. to debunk my model and it was also it's first guess.) Adds `dog2vec_stats.py`, which recomputes every number below from `dog2vec_predictions.csv` using only the Python standard library.
+Examining the python code, `dog2vec_animals.py` leave-one-out test. run on the animal-name dataset (all uploaded to Github.) We will look at statistical analysis for how well the model does, and examine a possible unintentional correlation brought up by another Github user. Adds `dog2vec_stats.py`, which recomputes every number below from `dog2vec_predictions.csv` using only the Python standard library.
 
 Results: **62.15% top-1 on 251 clips across 7 words, against a 14.29% chance level — p = 7.46 × 10⁻⁶⁸**, roughly a 1-in-7.5 × 10⁶⁸ coincidence if the model were guessing. Top-3 is 90.44% at p = 9.51 × 10⁻⁵⁷. All seven words clear a Bonferroni-corrected test individually.
 
@@ -70,7 +96,7 @@ This correlation may reflect those things mentioned above (recording distance, a
 
 Bellow, you can see some extreme examples of such a case. The world "Armadillo" can be broken into two vocalizations, a series of 4 vocalizations, or one long single sound **(Arma-dillo, Arm-a-dill-o, Armadillo.)** These variations are more likely to be consistent within a recording session(day.)
 
-<img src="main/samedaywordsarmadillo.jpg" alt="Compare Same Day Armadillo Spectrogram Examples" width="400">
+<img src="samedaywordsarmadillo.jpg" alt="Compare Same Day Armadillo Spectrogram Examples" width="900">
 
 Will the model will also make incorrect choices based on same-day recordings? 
 
