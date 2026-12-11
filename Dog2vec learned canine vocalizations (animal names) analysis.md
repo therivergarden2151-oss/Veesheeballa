@@ -4,18 +4,16 @@ Notice: (I'm still working on updating this document; I will remove this heading
 
 This is an analysis of Dog2vec_animals.py found in the files section. This program translates learned speech in a specific canine using the data-set files (animal_name_dataset.zip 1-3) found in the files section. These files contain everything needed to recreate the following test and analysis, excluding the dog2vec and other python features called upon in the script. Those should be acquired from their original source.
 
-## Entry Notes: Thank you Arlington Labs
+## Entry Notes: Thank You Arlington Labs
 -Thank you Li, Zhu & Wu, for your work on dog2vec, giving me another valuable tool to bridge conversations with my service dog. 
 
 -I am looking for people to help improve my model, but I also welcome thoughtful criticism as that often does the same.
  
--This paper will address a recent concern brought up by Shadowmaskkk, concerning recording dates of audio files. (You are awesome for joining the research.)
-
 -Do you have a dog that speaks in learned language (English)? I am working on another model that attempts to translate other dogs and I would love your assistance for future research.
 
 -I am an dyslexic engineer who makes a lots of spelling and grammar mistakes, please don't judge me harshly on those two things.
 
-## Brief history of learned speech in canines
+## Brief History Of Learned Speech In Canines
 
 The scientific debate on talking dog has been going on for 100's of years. **Gottfried Wilhelm Leibniz**, one of the founders on modern calculus, encountered such a dog that was trained to mimic in the early 1700s. In the early 20th century, **Don the Talking dog** was recorded by a skeptic, **Oskar Pfungst**. His analysis used wax cylinders for recording audio, and used crude methods for comparing the dog's audio. He believed the dog could not mimic or speak in context, such as the owner and many spectators believed. Instead, the spectators that watched Don, were **imagining what they expected to hear**. Example: An owner says a word, then the dog makes a random noise; which the human listener attributed to the word he said by mere suggestion.  Pfungst also believed dogs did not understand the meaning of words. Over 100 years later, Pfungst's ideas about Don, are still quoted by prominent scientists. Although his belief that a dog's understanding of words was largely debunked by the work of **John W. Pilley** and his dog **Chaser** in the early 21st Century; There has not been any experiment done to question or affirm his beliefs on canine mimicry or use of contextual vocal language. This is what we will be doing. Modern technology will allow us to examine a modern day version of "Don the talking dog," and reach a starkly different conclusion from Pfungst. 
 
@@ -47,6 +45,8 @@ The goal of this project is strictly to translate new samples of these words, no
 
 Note that racoon_650 and racoon_651 are back-to-back same day recordings (from recording day 65,) pronounced in two different variants. How to best handle variants is an ongoing question, but they are currently grouped together as a single word and training folder. 
 
+**Insight:**  The primary formant (f1) in canine vocalizations stays fairly flat, but the weaker formants at high frequency have lots of curves. There is a lot of information in the high frequency. That's why the spectrogram model was created and has been so successful in past translation attempts. The spectrogram model can also be found in files, but uses an earlier data-set group. It may also explain the success in the dog2vec model trained on dog vocalizations.
+
 **Why does the dog break a word into sound bites? (Possible explanations)** 
 1.) Dogs can not hold their breath as long as humans and may need a break between sounds.
 2.) Pronouncing cross-species words is difficult, and breaking them into sound bites is easier.
@@ -57,7 +57,7 @@ Examining the python code, `dog2vec_animals.py` leave-one-out test run on the an
 
 <img src="python_results_dog2vec_animal_names.png" alt="dog2vec_animals.py code results" width="900">
 
-(These are the results you get when recreating the test run running dog2vec_animal.py script using animal_name_dataset 1-3 found in the files section.)
+(These are the results you get when recreating the test run running dog2vec_animals.py script using animal_name_dataset 1-3 found in the files section.)
 
 Adds `dog2vec_stats.py`, which recomputes every number below from `dog2vec_predictions.csv`using only the Python standard library.
 
@@ -65,7 +65,7 @@ Results: **62.15% top-1 on 251 clips across 7 words, against a 14.29% chance lev
 
 <img src="statistics_dog2vec_animals.png" alt="Statistical results for dog2vec_animals.py" width="900">
 
-## Same-day recordings Methodology
+## Same-day Recordings Methodology
 This will also be addressing a concern raised by a Github author, and if the day of the recording was a heavy predictor of it's guess. Audio files are named with a word_day Index naming scheme (otter_260.wav → word: otter, day: 26) Files that begin with "0" were from older youtube videos, and do not follow the naming convention. The recording dates of these are not recorded, so will not be included in the analysis of same-day sessions (this is only 8 audio files.) Among the 243 clips with a known recording day, **88.5% were recorded on a day that another audio sample was collected**, and a word is **2.0× more likely to be predicted when it was recorded in the same session** — day-label permutation `p = 0.0073`. 
 
 ##  P-values 
@@ -164,6 +164,25 @@ All 7 clear the Bonferroni threshold `log10(0.05/7) = −2.15`, so no word is ca
 
 Top confusions: `squirrel → otter` (12), `otter → squirrel` (10), `armadillo → groundhog` (8), `armadillo → otter` (6), `skunk → racoon` (5). The `squirrel`/`otter` pair accounts for 22 of the 94 errors. Note: These two words are commonly confused by all translation models I've run thus far.
 
+## Using the program to translate an anecdotal real-world case
+
+This project is not just about mimicry. It's goal is to translate speech in real time to answer unknown questions. Let's examine such a case using the dog2vec_animals.py script.
+
+This section will focus on an incident where Veesheeballa (the trained dog) smelled an animal in a shed. He was asked to identify the animal, without the listener having any advanced knowledge of the expected response. It was confirmed,  only after the answer, what animal emerged from the shed. This anecdotal episode is documented on a video: (https://youtu.be/dMjtDw0k4o4) The original translation was done with human ears, but we can examine the responses using dog2vec_animals.py for an unbiased result. These audio files are not included in the original training data, so you may get them from armadillo_responses.zip, which are located in the files section. This contains 3 audio files, labeled armadillo_500001, armadillo_500002, and armadillo_500003 in the order they were said in the video. Only the first sample came before the human repeated the word. So, armadillo_500001 was the only full vocalization said before repeating the word. However, the human listener does not know the expected response. It should not be assumed the dog is trying to mimic, rather than give the answer, as he's not being asked to repeat the word.
+
+<img src="armadillo_anecdotal_responses.png" alt="Spectrograms of real-world answers to a question" width="900">
+
+**How does it do?**   -All 3 samples are successfully translated into Armadillo, however the class mean shifts, causing another sample, **"armadillo_260.wav"** to shift over to an incorrect "ground_hog"
+
+<img src="Adding_armadillo_responses.zip_results.png" alt="Python Results when adding novel answers" width="900">
+
+This is a demonstration on real world use. This single anecdote does not provide much mathematical proof on it's own. This project currently provides over-whelming proof of mimicry in canines, and in the very near future, will provide the same evidence of learned language being applied in context to answer real-world questions.  
+
+**Phone App**
+In order to jump to a real world translator in the life of my dog, using limited data-set and 7-word models, I've devised a binary check (yes/no) to confirm translation. This is an experimental phone app, not a commercial product. This directly models his training, and theoretically provides a higher translation than the single 7-word model. (Brief video testing phone app v2.0: https://youtube.com/shorts/KtZyZnbBLQw) The model v2.0 used in the video does not contain the binary checkpoint. 
+
+<img src="logictree2.png" alt="Logic Tree of Phone App v2.1" width="700">
+
 ## How to Run
 
 **1. Reproduce the benchmark itself (needs the 1.1 GB checkpoint and fairseq on Python 3.10):**
@@ -190,7 +209,7 @@ The CSV reader matches columns by name, so extra columns (`similarity`, `shortli
 
 - **Binomial tests.** One-sided exact upper tail, `P(X ≥ k)` for `X ~ Binomial(n, p₀)`, with `p₀ = 1/7, 2/7, 3/7` for top-1/2/3. Evaluated in log space with `lgamma` + log-sum-exp because the tail underflows a float; verified against an exact rational sum in 80-digit decimal.
 - **Rank test.** Under "no information", each clip's true-label rank is Uniform{1..7} and independent across clips, so the sum of ranks has an exactly computable null distribution (convolution, no simulation, no normal approximation). The informative tail is `P(sum ≤ observed)`.
-- **Same-day common collection test.** Each clip contributes 6 trials, one per other word (never its own, so within-word near-duplicates cannot move it). A trial is same-day when a clip of that word was recorded on the clip's day. Rates are compared with a one-sided Fisher exact test, then re-tested with a 20,000-replicate day-label permutation that keeps each word's multiset of recording days fixed and shuffles only which clip of that word belongs to which day — the stricter test, because the Fisher p-value assumes 1,458 independent trials. The risk ratio is also bootstrapped over days, and recomputed with each day deleted in turn.
+- **Same-day common collection test.** Each clip contributes 6 trials, one per other word (never its own, so within-word near-duplicates cannot move it). A trial is same-day when a clip of that word was recorded on the clips' day. Rates are compared with a one-sided Fisher exact test, then re-tested with a 20,000-replicate day-label permutation that keeps each word's multiset of recording days fixed and shuffles only which clip of that word belongs to which day — the stricter test, because the Fisher p-value assumes 1,458 independent trials. The risk ratio is also bootstrapped over days, and recomputed with each day deleted in turn.
 - **Cluster check.** Resample whole recording days (and separately, whole words) with replacement, recompute pooled accuracy, 20,000 replicates, seed 12345. Day resampling uses the 57 labeled days and the 243 dated clips; day 0 is not resampled as one cluster because it is not one session. Word resampling uses all 251 clips. 
 - **Days.** Parsed with the project's `parse_day` convention from `lodo_validation.py` (`otter_260.wav` → day 26), so the day structure here matches the LODO analysis rather than a second ad-hoc rule. That convention maps single-digit and leading-zero file numbers to day 0. Those 8 clips come from older videos recorded before any labeling protocol, with no known date, so day 0 is treated as *undated* and dropped from every day-based count instead of being asserted as one session.
 
@@ -198,9 +217,18 @@ The CSV reader matches columns by name, so extra columns (`similarity`, `shortli
 
 Identifying animals by smell and sound is just a single demonstration of how this model can be used. A similar limited word model could be used in canine bomb detection to identify the exact explosive material the dog smelled, allowing the handler to anticipate the danger and explosive potential. Search and rescue, guide dogs, and many of applicable working dogs could apply this simple model for enhanced performance.
 
-Acknowledgements: Dog2Vec authors
+## Acknowledgements: 
 
+Dog2Vec authors
 Li, X., Zhu, K. Q., & Wu, M. (2025). Dog2vec: Self-Supervised Pre-Training for Canine Vocal Representation. Proc. 
 Interspeech 2025, 1698–1702. https://doi.org/10.21437/Interspeech.2025-1287 Code: https://github.com/fispresent/dog2vec· 
 Weights (dog2vec_130k_9.pt): https://doi.org/10.5281/zenodo.15494042 (CC BY 4.0)
 Github repository-code: "https://github.com/fispresent/dog2vec"
+
+Thank you to Elizabeth McNeill for helping in my research of Don the Talking Dog.
+
+Thank you Dr. Fargo Tamas and Dr Zsiros Laszio of Barks Lab in Hungary, and Rada Mihalcea of MI University for taking the time to answer questions by email.
+
+Shadowmaskkk for being the first to contribute to my early work on Github
+
+I appreciate all of you for helping with my research and early model translator.
