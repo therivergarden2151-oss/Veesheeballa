@@ -47,7 +47,7 @@ The goal of this project is strictly to translate new samples of these words, no
 
 **Variations:** The dog breaks words into segments. Below are spectrograms for the word "racoon", which can be split into two segments, **"ra...coon"** with a significant pause, or **"ra.coon"** with only a slight break, or it can merge into a **single vocalization**.
 
-<img src="racoonsexamine.png" alt="Compare racoon variant spectrograms" width="900">
+<img src="images/racoonsexamine.png" alt="Compare racoon variant spectrograms" width="900">
 
 Note that `racoon_650` and `racoon_651` are back-to-back recordings from recording day 65, said in two different variants. How best to handle variants is an open question, but they are currently grouped together as one word and one training folder.
 
@@ -63,7 +63,7 @@ Note that `racoon_650` and `racoon_651` are back-to-back recordings from recordi
 
 This file reports the `dog2vec_animals.py` leave-one-out test run on the animal-name data-set.
 
-<img src="python_results_dog2vec_animal_names.png" alt="dog2vec_animals.py code results" width="900">
+<img src="images/python_results_dog2vec_animal_names.png" alt="dog2vec_animals.py code results" width="900">
 
 (These are the results you get when you recreate the test run with the `dog2vec_animals.py` script and animal_name_dataset parts 1–3 in this repository.)
 
@@ -71,7 +71,7 @@ This adds `dog2vec_stats.py`, which recomputes every number below from `dog2vec_
 
 Results: **62.15% top-1 on 251 clips across 7 words, against a 14.29% chance level — p = 7.46 × 10⁻⁶⁸**, roughly a 1-in-7.5 × 10⁶⁸ coincidence if the model were guessing. Top-3 is 90.44% at p = 9.51 × 10⁻⁵⁷. All seven words clear a Bonferroni-corrected test individually.
 
-<img src="statistics_dog2vec_animals.png" alt="Statistical results for dog2vec_animals.py" width="900">
+<img src="images/statistics_dog2vec_animals.png" alt="Statistical results for dog2vec_animals.py" width="900">
 
 ## Same-day Recordings Methodology
 
@@ -139,7 +139,7 @@ From my own experience, it is certainly the case. We can look at examples of exa
 Below you can see some extreme examples. The word "armadillo" can be broken into two vocalizations, a series of four vocalizations, or one long sound **(ar-ma-dillo, ar-ma-dill-o, armadillo)**. These variations are more likely to be consistent within one recording day.
 
 <img
-src="samedaywordsarmadillo.jpg" alt="Compare same day armadillo spectrogram examples" width="900">
+src="images/samedaywordsarmadillo.jpg" alt="Compare same day armadillo spectrogram examples" width="900">
 
 **Does the model also make wrong choices because of same-day recordings?**
 
@@ -188,11 +188,11 @@ This project is not just about mimicry. Its goal is to translate speech in real 
 
 This episode is documented in a video: https://youtu.be/dMjtDw0k4o4. The original translation was done by human ears, but we can examine the responses with `dog2vec_animals.py` for an unbiased result. These audio files are not in the training data. You can get them from `armadillo_responses.zip`, which is in this repository. It contains three audio files, labeled `armadillo_500001`, `armadillo_500002` and `armadillo_500003`, in the order they were said in the video. Only the first sample came before the human repeated the word, so `armadillo_500001` is the only full vocalization said before the repeat. The human listener does not know the expected response. We should not assume the dog is trying to mimic rather than to answer, because he is not asked to repeat the word.
 
-<img src="armadillo_anecdotal_responses.png" alt="Spectrograms of real-world answers to a question" width="900">
+<img src="images/armadillo_anecdotal_responses.png" alt="Spectrograms of real-world answers to a question" width="900">
 
 **How does it do?** All three samples are translated as `armadillo`. However, the class mean shifts, so another sample, `armadillo_260.wav`, moves to the wrong word, `groundhog`.
 
-<img src="Adding_armadillo_responses.zip_results.png" alt="Python results when adding novel answers" width="900">
+<img src="images/Adding_armadillo_responses.zip_results.png" alt="Python results when adding novel answers" width="900">
 
 This is a demonstration of real-world use. This single anecdote is not much mathematical proof on its own. This project currently provides strong evidence of mimicry in canines, and in the near future it will provide the same evidence that learned language is used in context to answer real-world questions.
 
@@ -200,7 +200,7 @@ This is a demonstration of real-world use. This single anecdote is not much math
 
 To move to a real-world translator in my dog's daily life, using a limited data-set and 7-word models, I devised a binary check (yes/no) to confirm a translation. This is an experimental phone app, not a commercial product. It models his training directly, and in theory it gives higher accuracy than the single 7-word model. (Brief video testing phone app v2.0: https://youtube.com/shorts/KtZyZnbBLQw) The model v2.0 in the video does not contain the binary checkpoint.
 
-<img src="logictree2.png" alt="Logic tree of phone app v2.1" width="700">
+<img src="images/logictree2.png" alt="Logic tree of phone app v2.1" width="700">
 
 ## How to Run
 
