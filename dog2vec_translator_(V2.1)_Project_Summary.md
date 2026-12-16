@@ -2,11 +2,13 @@ Notice: (I'm still working on updating this document; I will remove this heading
 
 # dog2vec learned animal-name vocalizations: analysis (251 clips, 7 words)
 
-This is an analysis of `dog2vec_animals.py`, found in this repository. This program translates learned speech in a specific canine, using the data-set files (`animal_name_dataset.zip`, parts 1–3) found in this repository. These files contain everything needed to recreate the test and analysis below, excluding dog2vec and the other Python packages the script imports. Get those from their original source.
+## Abstract: 
 
-## Entry Notes: Thank You to the dog2vec Authors
+This is an analysis of `dog2vec_animals.py`, found in this repository under the folder named, translator_V_2.1. A service dog, Veesheeballa, is trained to vocally mimic and speak in learned language to pronounce 7 animal word names. This model tested whether dog2vec, a speech model pretrained on about 6,000 hours of dog audio, can tell the words apart. The data-set has 251 clips from 57 recording days. The model turns each clip into one vector, and a simple classifier gives the clip the word whose average vector is closest to it. The clip itself is left out of that average (leave-one-out testing model.) Top-1 accuracy is 62.15% (156/251) against a 14.29% chance level (exact p = 7.46 × 10⁻⁶⁸). A 95% interval that resamples whole recording days is 53.74%–69.23%. When testing for Clever Hans effect in audio, a word is 2.00× more likely to be chosen when it was recorded on the same day (permutation p = 0.0073). The limits are one dog, one encoder layer, no separate comparison model for this data-set, and no test that holds out a whole recording day.
 
-- Thank you to Li, Zhu and Wu for your work on dog2vec. It gave me another valuable tool to bridge conversations with my service dog.
+## Entry Notes: 
+
+- The folder translator_V_2.1 contains all relevant files to recreate the following tests, including audio files used for data-set (`animal_name_dataset.zip`, parts 1–3,) excluding dog2vec and the other Python packages the script imports. Get those from their original source.
 - I am looking for people to help improve this model. I also welcome thoughtful criticism, because that often does the same.
 - Do you have a dog that speaks in a learned language (English)? I am working on another model that attempts to translate other dogs, and I would love your help with future research.
 - I am a dyslexic engineer who makes a lot of spelling and grammar mistakes. Please do not judge me harshly on those two things.
@@ -21,7 +23,7 @@ Instead, the spectators who watched Don were **imagining what they expected to h
 
 More than 100 years later, Pfungst's ideas about Don are still quoted by prominent scientists. His belief that dogs do not understand words was largely debunked by the work of **John W. Pilley** and his dog **Chaser** in the early 21st century. Since Pfungst's 1912 report on Don, no published experiment has tested whether a dog imitates human words or uses vocal sounds as context-dependent language. That is what this project will do.
 
-Modern technology lets us examine a modern-day version of "Don the Talking Dog", and reach a very different conclusion from Pfungst.
+Modern technology lets us examine, Veesheeballa, a modern-day version of "Don the Talking Dog", and reach a very different conclusion from Pfungst.
 
 Side-note: Hundesprechschule Asra in 1930s Germany tested vocal language in dogs and cats, including speech used in context. This information seems to have been lost at the end of the Second World War. I have been unable to track down any surviving records from the school.
 
@@ -252,15 +254,18 @@ Li, X., Zhu, K. Q., & Wu, M. (2025). Dog2vec: Self-Supervised Pre-Training for C
 Code: https://github.com/fispresent/dog2vec
 Weights (`dog2vec_130k_9.pt`): https://doi.org/10.5281/zenodo.15494042 (CC BY 4.0)
 
-Thank you Elizabeth McNeill for helping in my research of Don the Talking Dog.
+## Thank you 
+Elizabeth McNeill for helping in my research of Don the Talking Dog.
 
-Thank you Dr. Fargo Tamas and Dr. Zsiros Laszio of Barks Lab in Hungary, and to Rada Mihalcea of the University of Michigan, for taking the time to answer questions by email.
+Dr. Fargo Tamas and Dr. Zsiros Laszio of Barks Lab in Hungary, and to Rada Mihalcea of the University of Michigan, for taking the time to answer questions by email.
 
-Thank you Shadowmaskkk for being the first to contribute to my early work on GitHub.
+Shadowmaskkk for being the first to contribute to my early work on GitHub.
 
-Thank you Priyam Mazumdar for helping answer questions regarding Audio Processing for Deep Learning.
+Priyam Mazumdar for helping answer questions regarding Audio Processing for Deep Learning.
 
-I appreciate all of you for helping with my research and my early translation model.
+My greatest champion, Veesheeballa, my Rosetta Stone dog, that made the entire project possible.
+
+I appreciate all of you for helping with my research and my early translation models.
 
 ## Research References
 
