@@ -1,0 +1,145 @@
+{
+  "model": "C:\\Users\\Valued\\dog2vec_130k_9.pt",
+  "layer": 9,
+  "clips": 254,
+  "words": [
+    "skunk",
+    "armadillo",
+    "otter",
+    "groundhog",
+    "dog",
+    "squirrel",
+    "racoon"
+  ],
+  "chance": 0.14285714285714285,
+  "spectro_baseline_loo": 0.52,
+  "top_1": 0.6220472440944882,
+  "top_k": {
+    "2": 0.8031496062992126,
+    "3": 0.8976377952755905
+  },
+  "accuracy": 0.6220472440944882,
+  "macro_f1": 0.6114272673607759,
+  "macro_precision": 0.6140178198208959,
+  "macro_recall": 0.618819034706081,
+  "per_class": {
+    "skunk": {
+      "precision": 0.5,
+      "recall": 0.5,
+      "f1": 0.5,
+      "support": 22
+    },
+    "armadillo": {
+      "precision": 0.7777777777777778,
+      "recall": 0.5957446808510638,
+      "f1": 0.674698795180723,
+      "support": 47
+    },
+    "otter": {
+      "precision": 0.5471698113207547,
+      "recall": 0.5686274509803921,
+      "f1": 0.5576923076923078,
+      "support": 51
+    },
+    "groundhog": {
+      "precision": 0.5681818181818182,
+      "recall": 0.78125,
+      "f1": 0.6578947368421052,
+      "support": 32
+    },
+    "dog": {
+      "precision": 0.6470588235294118,
+      "recall": 0.6111111111111112,
+      "f1": 0.6285714285714287,
+      "support": 18
+    },
+    "squirrel": {
+      "precision": 0.7222222222222222,
+      "recall": 0.65,
+      "f1": 0.6842105263157895,
+      "support": 60
+    },
+    "racoon": {
+      "precision": 0.5357142857142857,
+      "recall": 0.625,
+      "f1": 0.576923076923077,
+      "support": 24
+    }
+  },
+  "confusion_matrix": [
+    [
+      11,
+      1,
+      3,
+      0,
+      2,
+      0,
+      5
+    ],
+    [
+      0,
+      28,
+      6,
+      9,
+      0,
+      1,
+      3
+    ],
+    [
+      5,
+      1,
+      29,
+      1,
+      1,
+      10,
+      4
+    ],
+    [
+      0,
+      2,
+      1,
+      25,
+      0,
+      3,
+      1
+    ],
+    [
+      2,
+      0,
+      0,
+      4,
+      11,
+      1,
+      0
+    ],
+    [
+      2,
+      0,
+      12,
+      4,
+      3,
+      39,
+      0
+    ],
+    [
+      2,
+      4,
+      2,
+      1,
+      0,
+      0,
+      15
+    ]
+  ],
+  "config": {
+    "train_dir": null,
+    "test_dir": null,
+    "model_path": null,
+    "out": "runs\\dog2vec_words",
+    "layer": 9,
+    "device": "auto",
+    "max_chunk": 1600000,
+    "sample_rate": 16000,
+    "top_k": 3
+  }
+}
